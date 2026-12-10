@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Visual de Diagnóstico e Reparo de MacBooks para Técnicos</title>
+<meta name="description" content="Guia ilustrado de reparos para identificar defeitos, localizar componentes e realizar os procedimentos de manutenção dos MacBooks na prática.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A66D6'/%3E%3Cpath d='M8 9h16v11H8zM5 23h22' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{
+    font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;
+    src:url(assets/fonts/montserrat-var.woff2) format('woff2');
+  }
+
+  :root{
+    --white:#FFFFFF;
+    --gray-50:#F3F5F8;
+    --navy:#0B111C;
+    --navy-soft:#182436;
+    --blue:#0A66D6;
+    --blue-light:#5CB0FF;
+    --blue-tint:#E9F2FE;
+    --green:#0C8A5F;
+    --green-dark:#08704C;
+    --green-tint:#E7F7F0;
+    --red:#DC2626;
+    --red-dark:#B91C1C;
+    --red-tint:#FEE2E2;
+    --amber:#0A66D6;
+    --amber-tint:#E9F2FE;
+    --text-dark:#131A26;
+    --text-gray:#4C5668;
+    --border:#DFE4EC;
+    --shadow-sm:0 2px 10px rgba(11,17,28,.08);
+    --shadow-md:0 12px 28px rgba(11,17,28,.12);
+    --shadow-lg:0 22px 48px rgba(11,17,28,.18);
+    --radius-lg:22px;
+    --radius-md:16px;
+    --radius-sm:10px;
+    --container:1160px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--text-dark);
+    background:var(--white);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+  a{color:inherit;text-decoration:none;}
+  svg{display:block;flex-shrink:0;}
+  s{opacity:.85;}
+
+  .container{width:100%;max-width:var(--container);margin:0 auto;padding-inline:20px;}
+  @media (min-width:768px){ .container{padding-inline:32px;} }
+
+  section{padding:52px 0;}
+  @media (min-width:860px){ section{padding:96px 0;} }
+
+  .bg-white{background:var(--white);}
+  .bg-gray{background:var(--gray-50);}
+  .bg-navy{background:var(--navy);}
+
+  h1,h2,h3,h4{color:var(--navy);font-weight:800;line-height:1.22;margin:0;}
+  h1{font-size:clamp(28px,5.4vw,46px);letter-spacing:-.01em;}
+  @media (max-width:699px){
+    h1{font-size:clamp(21px,6.15vw,40px);letter-spacing:-.025em;text-wrap:balance;}
+  }
+  h2{font-size:clamp(24px,4.2vw,36px);letter-spacing:-.01em;}
+  h3{font-size:clamp(19px,2.6vw,24px);}
+  h4{font-size:17px;}
+  p{margin:0;color:var(--text-gray);font-weight:500;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--blue-tint);color:var(--blue);
+    font-weight:700;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+    padding:9px 18px;border-radius:100px;
+  }
+  .eyebrow.on-navy{background:rgba(255,255,255,.12);color:#fff;}
+  .eyebrow.red{background:var(--red-tint);color:var(--red-dark);}
+  .eyebrow.green{background:var(--green-tint);color:var(--green-dark);}
+  .eyebrow.amber{background:var(--amber-tint);color:var(--blue);}
+
+  .section-head{max-width:820px;margin:0 auto 40px;text-align:center;}
+  .section-head h2{margin-bottom:14px;}
+  .section-head p{font-size:16px;max-width:720px;margin-inline:auto;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:'Montserrat',sans-serif;font-weight:800;font-size:15.5px;
+    letter-spacing:.01em;text-transform:uppercase;
+    padding:19px 34px;border-radius:100px;border:none;
+    cursor:pointer;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    text-align:center;width:100%;max-width:520px;
+  }
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(12,138,95,.32);}
+  .btn-green:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 14px 30px rgba(12,138,95,.4);}
+  .btn-outline-navy{background:var(--navy-soft);color:#fff;box-shadow:0 10px 24px rgba(11,17,28,.28);}
+  .btn-outline-navy:hover{background:var(--navy);transform:translateY(-2px);}
+  .btn-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:8px;width:100%;}
+  .btn-note{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--text-gray);}
+  .btn-note.on-navy{color:rgba(255,255,255,.72);}
+  .btn-note svg{color:var(--blue);}
+  .btn-note.on-navy svg{color:var(--blue-light);}
+  .payment-seals{width:100%;max-width:440px;margin:10px auto 0;display:block;}
+
+  .checklist{display:flex;flex-direction:column;gap:14px;margin:0;}
+  .checklist li{display:flex;align-items:flex-start;gap:12px;font-weight:600;font-size:15.5px;color:var(--text-dark);text-align:left;}
+  .check-ico{
+    flex-shrink:0;width:22px;height:22px;border-radius:50%;
+    background:var(--green-tint);color:var(--green);
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .check-ico svg{width:12px;height:12px;}
+  .checklist.on-navy li{color:#fff;}
+  .checklist.on-navy .check-ico{background:var(--green);color:#fff;}
+  .plan-full .checklist .check-ico{background:var(--green);color:#fff;}
+
+  /* Mockup placeholder */
+  .mockup{
+    border:2px dashed rgba(10,102,214,.45);
+    border-radius:var(--radius-lg);
+    background:linear-gradient(155deg,var(--blue-tint) 0%, #fff 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:8px;padding:48px 24px;text-align:center;
+    aspect-ratio:1/1;width:100%;
+  }
+  .mockup .m-ico{width:42px;height:42px;color:var(--blue);opacity:.65;}
+  .mockup span{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);}
+  .mockup small{font-size:12.5px;color:var(--text-gray);font-weight:500;}
+  .mockup.on-navy{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.05);}
+  .mockup.on-navy .m-ico{color:#fff;}
+  .mockup.on-navy span, .mockup.on-navy small{color:rgba(255,255,255,.85);}
+
+  .mockup-hero-img{width:100%;max-width:460px;margin:10px auto 6px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));}
+  @media (max-width:699px){ .mockup-hero-img{max-width:350px;} }
+
+  .mockup-section-img{width:100%;max-width:460px;margin:0 auto 18px;display:block;filter:drop-shadow(0 18px 32px rgba(0,0,0,.35));}
+  @media (max-width:699px){ .mockup-section-img{max-width:326px;} }
+
+  .mockup-plan-basic-img{width:100%;max-width:100%;margin:0 auto 18px;display:block;filter:drop-shadow(0 14px 24px rgba(11,17,28,.18));}
+  .mockup-plan-full-img{
+    width:calc(100% + 56px);
+    max-width:none;
+    margin:10px -28px 14px;
+    display:block;
+    filter:drop-shadow(0 18px 32px rgba(0,0,0,.45));
+  }
+
+  .bonus-cover{width:100%;max-width:200px;margin:0 auto;display:block;filter:drop-shadow(0 14px 22px rgba(11,17,28,.22));}
+
+  .author-photo{
+    width:200px;height:auto;border-radius:var(--radius-md);object-fit:contain;
+    flex-shrink:0;box-shadow:var(--shadow-md);border:4px solid var(--blue);
+  }
+
+  .card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);
+    box-shadow:var(--shadow-sm);padding:26px;
+  }
+
+  .top-banner{
+    background:var(--red);color:#fff;text-align:center;
+    padding:11px 16px;font-weight:800;font-size:12px;letter-spacing:.04em;
+    text-transform:uppercase;line-height:1.5;
+  }
+  @media (min-width:640px){ .top-banner{font-size:14px;padding:13px 20px;} }
+
+  .hero{background:radial-gradient(120% 140% at 50% -10%, var(--navy-soft) 0%, var(--navy) 55%);padding:56px 0 60px;}
+  @media (max-width:767px){ .hero .container{padding-inline:16px;} }
+  .hero .container{display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;max-width:760px;}
+  .hero h1{color:#fff;}
+  @media (max-width:699px){ .hero h1{margin-inline:-6px;} }
+  .hero > .container > p{color:rgba(255,255,255,.82);font-size:16.5px;max-width:620px;}
+  .hero .checklist{align-items:flex-start;text-align:left;max-width:480px;width:100%;}
+
+  .grid-2{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media (min-width:760px){ .grid-2{grid-template-columns:1fr 1fr;gap:28px;} }
+  .grid-4{display:grid;grid-template-columns:1fr;gap:18px;}
+  @media (min-width:620px){ .grid-4{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1020px){ .grid-4{grid-template-columns:repeat(4,1fr);} }
+  .grid-3{display:grid;grid-template-columns:1fr;gap:18px;}
+  @media (min-width:620px){ .grid-3{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1020px){ .grid-3{grid-template-columns:repeat(3,1fr);} }
+
+  .benefit-card{display:flex;gap:16px;align-items:flex-start;}
+  .benefit-ico{
+    flex-shrink:0;width:48px;height:48px;border-radius:14px;
+    background:var(--blue-tint);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .benefit-ico svg{width:24px;height:24px;}
+  .benefit-card p{color:var(--text-dark);font-weight:700;font-size:15px;line-height:1.45;margin:0;}
+
+  .compare-card{border-radius:var(--radius-lg);padding:28px 26px;}
+  .compare-card.antes{background:var(--red-tint);border:1px solid #F6D3D3;}
+  .compare-card.depois{background:var(--green-tint);border:1px solid #C4E9D9;}
+  .compare-title{
+    display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;padding:6px 16px;border-radius:100px;
+  }
+  .compare-card.antes .compare-title{background:#fff;color:var(--red-dark);}
+  .compare-card.depois .compare-title{background:#fff;color:var(--green-dark);}
+  .compare-list{display:flex;flex-direction:column;gap:14px;}
+  .compare-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px;font-weight:600;color:var(--text-dark);}
+  .compare-ico{flex-shrink:0;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .compare-ico svg{width:11px;height:11px;}
+  .antes .compare-ico{background:#fff;color:var(--red);}
+  .depois .compare-ico{background:#fff;color:var(--green);}
+
+  .compare-stack{display:flex;flex-direction:column;gap:22px;max-width:760px;margin:0 auto;}
+
+  .ba-wrap{display:flex;flex-direction:column;gap:14px;padding:18px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);}
+  .ba-hint{text-align:center;font-weight:800;font-size:14px;color:var(--navy);margin:0;letter-spacing:.01em;display:flex;align-items:center;justify-content:center;gap:10px;}
+  .ba-hint::before, .ba-hint::after{content:"";width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg, transparent, var(--blue));}
+  .ba-hint::after{background:linear-gradient(90deg, var(--blue), transparent);}
+
+  .ba-tabs{
+    display:inline-flex;align-self:center;gap:4px;padding:4px;
+    background:var(--amber-tint);border-radius:100px;
+  }
+  .ba-tab{
+    font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 16px;border-radius:100px;color:var(--text-gray);
+  }
+  .ba-tab-left{background:var(--red);color:#fff;}
+  .ba-tab-right{background:var(--green);color:#fff;}
+
+  .ba-slider{
+    --ba-p:85%;
+    position:relative;width:100%;aspect-ratio:1060/1400;
+    border-radius:var(--radius-md);overflow:hidden;box-shadow:0 12px 28px rgba(11,17,28,.18), 0 0 0 1px rgba(11,17,28,.06);
+    background:var(--gray-50);cursor:ew-resize;user-select:none;touch-action:none;
+  }
+  .ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;display:block;pointer-events:none;}
+  .ba-after{clip-path:inset(0 var(--ba-p) 0 0);transition:clip-path .05s linear;}
+  .ba-divider{
+    position:absolute;top:0;bottom:0;left:calc(100% - var(--ba-p));width:3px;background:#fff;
+    box-shadow:0 0 0 1px rgba(11,17,28,.2), 0 8px 20px rgba(11,17,28,.3);
+    transform:translateX(-50%);pointer-events:none;transition:left .05s linear;
+  }
+  .ba-handle{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(10,102,214,.5), 0 0 0 4px rgba(255,255,255,.9);
+    animation:ba-pulse 1.8s ease-in-out infinite;
+  }
+  .ba-slider:active .ba-handle, .ba-slider:hover .ba-handle{animation:none;}
+  @keyframes ba-pulse{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.08);}
+  }
+  .ba-handle svg{width:26px;height:26px;}
+
+  .urgency{background:linear-gradient(155deg,var(--red) 0%, var(--red-dark) 100%);text-align:center;padding:56px 0;}
+  .urgency .eyebrow{background:rgba(255,255,255,.16);color:#fff;margin-bottom:18px;}
+  .urgency h2{color:#fff;max-width:820px;margin:0 auto;}
+  .urgency .urgency-sub{color:#fff;font-size:16.5px;max-width:680px;margin:18px auto 0;}
+  .urgency h2 u{text-decoration-color:#fff;text-underline-offset:4px;text-decoration-thickness:2.5px;}
+  .urgency .btn-wrap{margin-top:34px;}
+
+  .fit-card{display:flex;flex-direction:column;gap:12px;position:relative;padding:28px 26px;}
+  .fit-card h4{color:var(--navy);font-size:16px;margin:0;}
+  .fit-card p{font-weight:500;font-size:14px;color:var(--text-gray);line-height:1.55;margin:0;}
+  .fit-head{display:flex;gap:12px;align-items:flex-start;}
+  .fit-ico{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .fit-ico svg{width:14px;height:14px;}
+
+  .photo-ph{
+    border:2px dashed rgba(10,102,214,.5);
+    border-radius:var(--radius-lg);
+    background:linear-gradient(155deg,var(--blue-tint) 0%, #fff 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;text-align:center;aspect-ratio:4/3;padding:28px 20px;
+  }
+  .photo-ph .m-ico{width:42px;height:42px;color:var(--blue);opacity:.65;}
+  .photo-ph span{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);}
+
+  .testi-card{display:flex;flex-direction:column;gap:16px;}
+  .stars{display:flex;gap:3px;color:#F5A623;}
+  .stars svg{width:16px;height:16px;}
+  .testi-card blockquote{margin:0;font-size:15.5px;font-weight:600;color:var(--text-dark);font-style:italic;line-height:1.6;}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:4px;}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;background:var(--blue-tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;object-fit:cover;flex-shrink:0;border:2px dashed rgba(10,102,214,.45);}
+  .testi-avatar span{font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.1;text-align:center;padding:0 2px;}
+  .testi-author strong{display:block;font-size:14px;color:var(--navy);}
+  .testi-author .meta{font-size:12.5px;color:var(--text-gray);font-weight:500;}
+
+  .receive-card{max-width:820px;margin-inline:auto;background:linear-gradient(160deg,var(--navy) 0%, var(--navy-soft) 100%);border-radius:var(--radius-lg);padding:40px 32px;box-shadow:var(--shadow-lg);text-align:center;}
+  @media (max-width:699px){
+    .receive-card{margin-inline:-8px;padding:36px 20px;}
+  }
+  .receive-card .badge-pill{display:inline-flex;background:var(--green);color:#fff;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:8px 16px;border-radius:100px;margin-bottom:18px;}
+  .receive-card h3{color:#fff;margin-bottom:10px;}
+  .receive-card > p{color:rgba(255,255,255,.82);font-size:15px;margin:0 auto 26px;max-width:580px;}
+  .receive-card .checklist{max-width:none;text-align:left;}
+
+  .content-list{display:flex;flex-direction:column;gap:14px;max-width:820px;margin:0 auto;}
+  .content-item{display:flex;gap:12px;align-items:flex-start;text-align:left;}
+  .content-check{
+    flex-shrink:0;width:22px;height:22px;border-radius:50%;
+    background:var(--blue-tint);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;margin-top:3px;
+  }
+  .content-check svg{width:12px;height:12px;}
+  .content-item p{font-size:14.5px;line-height:1.55;color:var(--text-dark);font-weight:500;margin:0;}
+  .content-item p strong{font-weight:800;color:var(--navy);}
+  .content-list--on-navy{margin-top:28px;text-align:left;}
+  .content-list--on-navy .content-check{background:rgba(92,176,255,.18);color:var(--blue-light);}
+  .content-list--on-navy .content-item p{color:rgba(255,255,255,.85);}
+  .content-list--on-navy .content-item p strong{color:#fff;}
+
+  .bonus-card{display:flex;flex-direction:column;gap:14px;}
+  .bonus-tag{align-self:flex-start;background:var(--navy);color:#fff;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:100px;}
+  .bonus-card h4{color:var(--navy);font-size:16px;}
+  .bonus-card p{font-size:13.5px;line-height:1.6;}
+  .bonus-price-line{margin-top:auto;padding-top:14px;border-top:1px dashed var(--border);font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .bonus-price-line .old{color:var(--red);text-decoration:line-through;font-weight:700;}
+  .bonus-price-line .free{color:var(--green-dark);background:var(--green-tint);padding:4px 12px;border-radius:100px;letter-spacing:.04em;}
+
+  .pricing-wrap{display:grid;grid-template-columns:1fr;gap:24px;max-width:920px;margin:0 auto;}
+  @media (min-width:800px){ .pricing-wrap{grid-template-columns:1fr 1.08fr;align-items:stretch;} }
+  .plan-card{border-radius:var(--radius-lg);padding:32px 28px;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+  .plan-basic{background:#fff;border:1px solid var(--border);box-shadow:var(--shadow-sm);}
+  .plan-full{background:linear-gradient(165deg,var(--navy) 0%, var(--navy-soft) 100%);color:#fff;box-shadow:var(--shadow-lg);}
+  .plan-badges{display:flex;flex-direction:column;gap:10px;align-items:center;margin-bottom:16px;text-align:center;}
+  .badge-sold{background:var(--green);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;padding:7px 15px;border-radius:100px;display:inline-flex;align-items:center;gap:6px;}
+  .badge-last{background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:11px;letter-spacing:.03em;text-transform:uppercase;padding:7px 14px;border-radius:100px;}
+  .plan-card h3{margin-bottom:16px;}
+  .plan-full h3{color:#fff;}
+  .plan-more{display:inline-flex;background:var(--navy);color:#fff;font-weight:700;font-size:12px;padding:7px 14px;border-radius:100px;margin-bottom:16px;align-self:flex-start;}
+  .plan-full .plan-more{background:rgba(255,255,255,.14);}
+  .plan-card .receives{font-weight:700;font-size:13.5px;color:var(--text-gray);text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px;}
+  .plan-full .receives{color:rgba(255,255,255,.65);}
+  .plan-card .checklist{margin-bottom:22px;}
+  .plan-card .checklist li{font-size:14px;}
+  .plan-full .checklist li{color:#fff;}
+  .price-block{margin-top:auto;padding-top:6px;}
+  .price-before{font-size:13.5px;color:var(--text-gray);font-weight:600;margin-bottom:2px;}
+  .plan-full .price-before{color:rgba(255,255,255,.7);}
+  .price-now{font-size:clamp(32px,5vw,42px);font-weight:800;color:var(--green);line-height:1.1;margin-bottom:4px;}
+  .price-install{font-size:13px;color:var(--text-gray);font-weight:600;margin-bottom:10px;}
+  .plan-full .price-install{color:rgba(255,255,255,.75);}
+  .price-save{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--green-dark);margin-bottom:20px;}
+  .plan-full .price-save{color:#52E0A8;}
+  .plan-card .btn{max-width:none;}
+
+  .guarantee-days{text-align:center;font-weight:800;font-size:14px;color:rgba(255,255,255,.9);margin-top:14px;text-transform:uppercase;letter-spacing:.06em;}
+
+  .guarantee-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;max-width:720px;margin:0 auto;}
+  @media (min-width:640px){ .guarantee-wrap{flex-direction:row;text-align:left;} }
+  .seal{
+    flex-shrink:0;width:104px;height:104px;border-radius:50%;
+    background:linear-gradient(155deg,var(--blue) 0%, var(--navy) 100%);
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);
+  }
+  .seal svg{width:52px;height:52px;color:#fff;}
+  .guarantee-wrap h3{margin-bottom:10px;}
+  .guarantee-wrap p{font-size:15px;}
+
+  .steps{display:grid;grid-template-columns:1fr;gap:26px;margin-bottom:40px;}
+  @media (min-width:700px){ .steps{grid-template-columns:repeat(5,1fr);} }
+  .step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;}
+  .step-ico{width:58px;height:58px;border-radius:16px;background:var(--blue-tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;position:relative;}
+  .step-ico svg{width:26px;height:26px;}
+  .step-num{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .step h4{margin-bottom:2px;}
+  .step p{font-size:13.5px;}
+  .steps-cta{display:flex;justify-content:center;}
+
+  .faq-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:14px;box-shadow:var(--shadow-sm);overflow:hidden;}
+  .faq-item summary{
+    list-style:none;cursor:pointer;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    font-weight:700;font-size:15px;color:var(--navy);
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-toggle{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--blue-tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;transition:transform .2s ease;}
+  details[open] .faq-toggle{background:var(--navy);color:#fff;transform:rotate(45deg);}
+  .faq-body{padding:0 22px 22px;font-size:14.5px;color:var(--text-gray);font-weight:500;line-height:1.7;}
+
+  .author-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;max-width:780px;margin:0 auto;}
+  @media (min-width:700px){ .author-wrap{flex-direction:row;text-align:left;} }
+  .author-wrap h3{margin-bottom:8px;}
+  .author-wrap p{font-size:15px;line-height:1.7;}
+
+  .site-footer{background:var(--navy);padding:34px 0;}
+  .site-footer p{color:rgba(255,255,255,.55);font-size:12px;text-align:center;max-width:820px;margin:0 auto;line-height:1.7;}
+
+  .attention-note{
+    display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;
+    background:var(--red-tint);color:var(--red-dark);font-weight:700;font-size:13.5px;
+    padding:16px 20px;border-radius:var(--radius-md);margin-top:18px;border:1px solid #F6D3D3;
+  }
+  .attention-note svg{margin-top:2px;color:var(--red-dark);}
+
+  /* Demo carousel */
+  .demo-carousel{
+    width:100%;overflow:hidden;margin-top:44px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  }
+  .demo-track{
+    display:flex;align-items:center;width:max-content;
+    animation:demo-scroll-right 60s linear infinite;
+  }
+  .demo-carousel:hover .demo-track{animation-play-state:paused;}
+  @media (prefers-reduced-motion:reduce){ .demo-track{animation:none;} }
+  .demo-card{
+    height:360px;width:auto;border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-md);flex-shrink:0;background:#fff;
+    margin-right:22px;object-fit:contain;
+  }
+  div.demo-card{
+    width:255px;border:2px dashed rgba(10,102,214,.45);
+    background:linear-gradient(155deg,var(--blue-tint) 0%, #fff 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:30px 20px;text-align:center;
+  }
+  .demo-card .m-ico{width:36px;height:36px;color:var(--blue);opacity:.65;}
+  .demo-card span{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);}
+  .demo-card small{font-size:11px;color:var(--text-gray);font-weight:500;}
+  @media (min-width:700px){ .demo-card{height:480px;} div.demo-card{width:340px;} }
+  @media (min-width:1020px){ .demo-card{height:560px;} div.demo-card{width:397px;} }
+  @keyframes demo-scroll-right{
+    from{transform:translateX(-50%);}
+    to{transform:translateX(0%);}
+  }
+
+  /* ===== Placeholders (trocar o <div> por <img> mantendo a classe de tamanho) ===== */
+  .ph{
+    display:flex !important;align-items:center;justify-content:center;text-align:center;
+    aspect-ratio:1/1;padding:16px;border:2px dashed rgba(10,102,214,.5);border-radius:var(--radius-lg);
+    background:linear-gradient(155deg,var(--blue-tint) 0%,#fff 100%);
+    color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.06em;line-height:1.5;
+  }
+  .ph.bonus-cover{filter:none;font-size:12px;border-radius:var(--radius-md);}
+  div.demo-card.ph{width:255px;aspect-ratio:auto;border-radius:var(--radius-sm);padding:20px;}
+  div.demo-card.ph.testi-shot{width:166px;}
+  @media (min-width:700px){ div.demo-card.ph{width:340px;} div.demo-card.ph.testi-shot{width:221px;} }
+  @media (min-width:1020px){ div.demo-card.ph{width:397px;} div.demo-card.ph.testi-shot{width:258px;} }
+  .testi-track{animation-duration:40s;}
+  .ba-img.ph{aspect-ratio:auto;border-radius:var(--radius-md);flex-direction:column;gap:8px;}
+  .ba-img.ph.ba-after{background:linear-gradient(155deg,var(--green-tint) 0%,#fff 100%);color:var(--green-dark);border-color:rgba(12,138,95,.5);}
+  .author-photo.ph{font-size:10.5px;border-radius:50%;background:var(--blue-tint);}
+  .payment-seals{max-width:440px;margin-top:10px;}
+  .plan-full .guarantee-days{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.7);}
+  .guarantee-days svg{width:13px;height:13px;color:#52E0A8;}
+  .guarantee-wrap p + p{margin-top:10px;}
+  .receive-card .content-more{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:30px;}
+  .content-more::before,.content-more::after{content:"";flex:1;max-width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--blue-light));}
+  .content-more::after{transform:scaleX(-1);}
+  .content-more span{white-space:nowrap;padding:10px 20px;border-radius:100px;border:1px solid rgba(92,176,255,.45);background:rgba(92,176,255,.14);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;}
+  .testi-grid{max-width:900px;margin-inline:auto;}
+  .testi-card{gap:18px;}
+  .testi-card .testi-author{margin:0;gap:14px;}
+  .testi-card .testi-avatar{width:60px;height:60px;border:3px solid var(--blue-tint);box-shadow:0 0 0 2px var(--blue);}
+  .testi-card .testi-author strong{font-size:15px;}
+  .testi-card .testi-author .meta{display:block;font-size:13px;}
+  .testi-card blockquote{font-style:normal;font-weight:500;font-size:15px;line-height:1.65;}
+</style>
+</head>
+<body>
+
+<div class="top-banner">Oferta disponível apenas hoje <span id="today-date">08/12/2026</span></div>
+<script>
+  (function(){
+    var d = new Date();
+    var dd = String(d.getDate()).padStart(2,'0');
+    var mm = String(d.getMonth()+1).padStart(2,'0');
+    var yyyy = d.getFullYear();
+    var el = document.getElementById('today-date');
+    if (el) el.textContent = dd + '/' + mm + '/' + yyyy;
+  })();
+</script>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <span class="eyebrow on-navy">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 10V7a6 6 0 1 1 12 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/></svg>
+      Compra 100% Segura e Protegida
+    </span>
+    <h1>Guia Visual de Diagnóstico e Reparo de MacBooks para Técnicos</h1>
+    <p>Tenha na sua bancada um guia ilustrado que mostra como identificar defeitos, localizar componentes, trocar peças e realizar reparos em MacBooks na prática.</p>
+
+    <!-- MOCKUP HERO (900x900) -->
+    <img class="mockup-hero-img" src="assets/mockup-basico.webp" alt="Guia Visual de Diagnóstico e Reparo de MacBooks" width="900" height="900" fetchpriority="high" decoding="async">
+
+    <ul class="checklist on-navy">
+      <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Descubra a origem de defeitos de hardware e software.</li>
+      <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Identifique falhas, curtos e componentes defeituosos.</li>
+      <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Consulte o passo a passo para desmontar, trocar peças e reparar.</li>
+      <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Comece a oferecer novos serviços na sua assistência técnica e lucre mais.</li>
+    </ul>
+
+    <div class="btn-wrap">
+      <a href="#planos" class="btn btn-green">EU QUERO BAIXAR O MATERIAL</a>
+      <span class="btn-note on-navy">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        Acesso Imediato via E-mail após a compra.
+      </span>
+    </div>
+  </div>
+</header>
+
+<!-- CARROSSEL DE FOLHAS DEMONSTRATIVAS (820x1159) -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-head">
+      <h2>Veja por dentro o material que vai acompanhar você na bancada:</h2>
+    </div>
+  </div>
+  <div class="demo-carousel">
+    <div class="demo-track">
+      <img class="demo-card" src="assets/folhas/folha-01.webp" alt="Folha demonstrativa 1" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-02.webp" alt="Folha demonstrativa 2" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-03.webp" alt="Folha demonstrativa 3" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-04.webp" alt="Folha demonstrativa 4" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-05.webp" alt="Folha demonstrativa 5" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-01.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-02.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-03.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-04.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-05.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-01.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-02.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-03.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-04.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-05.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-01.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-02.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-03.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-04.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-05.webp" alt="" aria-hidden="true" width="820" height="1160">
+    </div>
+  </div>
+</section>
+
+<!-- O MATERIAL POSSUI -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-head">
+      <h2>O Guia Visual de Diagnóstico e Reparo de MacBooks possui:</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card benefit-card">
+        <span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <p>Roteiros de diagnóstico para não ficar testando componentes por tentativa e erro.</p>
+      </div>
+      <div class="card benefit-card">
+        <span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v6H4z"/><path d="M4 14h16v6H4z"/><path d="M8 7h8"/><path d="M8 17h8"/></svg></span>
+        <p>Orientações visuais para desmontar, reparar e substituir peças sem improvisar.</p>
+      </div>
+      <div class="card benefit-card">
+        <span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <p>Consulta rápida ao defeito sem perder horas assistindo a tutoriais.</p>
+      </div>
+      <div class="card benefit-card">
+        <span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+        <p>Referências técnicas para avaliar a viabilidade do reparo antes de passar o orçamento.</p>
+      </div>
+      <div class="card benefit-card">
+        <span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+        <p>Conhecimento para ir além da troca de peças e investigar defeitos na placa lógica.</p>
+      </div>
+      <div class="card benefit-card">
+        <span class="benefit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
+        <p>Preparação para oferecer novos serviços e aproveitar mais oportunidades de faturamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES / DEPOIS -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-head">
+      <h2>Transforme os MacBooks que hoje você recusa em novas oportunidades de faturamento:</h2>
+    </div>
+    <div class="compare-stack">
+      <div class="compare-card antes">
+        <span class="compare-title">Antes &mdash; sem o material</span>
+        <ul class="compare-list">
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Perde clientes por não saber reparar MacBooks.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Compromete seu lucro com trocas desnecessárias de peças.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Gasta horas em um único equipamento.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Depende de terceiros para realizar determinados serviços.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Tem dificuldade para apresentar um orçamento ao cliente.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>Limita seu faturamento aos reparos que já conhece.</li>
+        </ul>
+      </div>
+
+      <div class="ba-wrap">
+        <div class="ba-tabs">
+          <span class="ba-tab ba-tab-left">Antes</span>
+          <span class="ba-tab ba-tab-right">Depois</span>
+        </div>
+        <div class="ba-slider" id="baSlider">
+          <!-- IMAGENS ANTES/DEPOIS (1060x1400) -->
+          <img class="ba-img ba-before" src="assets/compare-antes.webp" alt="Antes: técnico sem o material na bancada" width="419" height="561" loading="lazy" decoding="async">
+          <img class="ba-img ba-after" src="assets/compare-depois.webp" alt="Depois: técnico com o guia na bancada" width="419" height="561" loading="lazy" decoding="async">
+          <div class="ba-divider">
+            <div class="ba-handle" aria-label="Arraste para comparar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(6 0)"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="ba-hint">Arraste para a direita e veja como fica depois:</p>
+      </div>
+
+      <div class="compare-card depois">
+        <span class="compare-title">Depois &mdash; com o material</span>
+        <ul class="compare-list">
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Mais preparo para aceitar novos serviços.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Mais controle sobre os custos de cada reparo.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Mais produtividade para atender outros clientes.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Mais autonomia para realizar reparos na própria assistência.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Mais confiança para diagnosticar e elaborar orçamentos.</li>
+          <li><span class="compare-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Possibilidade de aumentar seu faturamento oferecendo novos tipos de reparos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<section class="urgency">
+  <div class="container">
+    <span class="eyebrow">Aproveite o preço promocional por tempo limitado</span>
+    <h2>Não espere chegar outro MacBook na sua assistência para perceber que <u>poderia estar ganhando dinheiro com esse tipo de reparo</u>.</h2>
+    <p class="urgency-sub">Comece hoje a ampliar seus conhecimentos, diversificar seus serviços e se preparar para atender equipamentos Apple com mais confiança.</p>
+    <div class="btn-wrap">
+      <a href="#planos" class="btn btn-outline-navy">EU QUERO BAIXAR O MATERIAL</a>
+      <span class="btn-note" style="color:rgba(255,255,255,.9)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#fff"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        30 dias de garantia &bull; Acesso Imediato
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- SEGUNDO CARROSSEL DE FOLHAS -->
+<section class="bg-white" style="padding:52px 0;">
+  <div class="demo-carousel" style="margin-top:0;">
+    <div class="demo-track">
+      <img class="demo-card" src="assets/folhas/folha-06.webp" alt="Folha demonstrativa 6" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-07.webp" alt="Folha demonstrativa 7" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-08.webp" alt="Folha demonstrativa 8" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-09.webp" alt="Folha demonstrativa 9" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-06.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-07.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-08.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img class="demo-card" src="assets/folhas/folha-09.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-06.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-07.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-08.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-09.webp" alt="" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-06.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-07.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-08.webp" alt="" aria-hidden="true" width="820" height="1160">
+      <img aria-hidden="true" class="demo-card" src="assets/folhas/folha-09.webp" alt="" aria-hidden="true" width="820" height="1160">
+    </div>
+  </div>
+</section>
+
+<!-- IDEAL PARA VOCÊ QUE DESEJA -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ideal para você que deseja:</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card fit-card">
+        <div class="fit-head">
+          <span class="fit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h4>Começar a trabalhar com manutenção de MacBooks.</h4>
+        </div>
+        <p>Aproveite o conhecimento que você já possui em manutenção de notebooks e informática para expandir sua atuação para os equipamentos Apple.</p>
+      </div>
+      <div class="card fit-card">
+        <div class="fit-head">
+          <span class="fit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h4>Dominar novos tipos de reparos.</h4>
+        </div>
+        <p>Aprenda desde a substituição de telas, baterias e conectores até a investigação de defeitos mais complexos na placa lógica.</p>
+      </div>
+      <div class="card fit-card">
+        <div class="fit-head">
+          <span class="fit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h4>Saber exatamente o que investigar em cada defeito.</h4>
+        </div>
+        <p>Tenha uma referência visual para investigar falhas de alimentação, curtos-circuitos, problemas de imagem, carregamento e outros defeitos que chegam à sua bancada.</p>
+      </div>
+      <div class="card fit-card">
+        <div class="fit-head">
+          <span class="fit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h4>Aprender na prática, sem depender de cursos extensos.</h4>
+        </div>
+        <p>Consulte imagens, mapas de diagnóstico e procedimentos passo a passo diretamente no material, de acordo com o reparo que precisa realizar.</p>
+      </div>
+      <div class="card fit-card">
+        <div class="fit-head">
+          <span class="fit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h4>Agilizar os reparos que você já faz.</h4>
+        </div>
+        <p>Já trabalha com MacBooks? Tenha o guia sempre à mão para consultar diagnósticos, componentes e procedimentos de troca, sem perder tempo procurando informação em vídeos e fóruns.</p>
+      </div>
+      <div class="card fit-card">
+        <div class="fit-head">
+          <span class="fit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <h4>Aumentar suas possibilidades de faturamento.</h4>
+        </div>
+        <p>Amplie seu catálogo de serviços, prepare-se para atender novos clientes e aproveite oportunidades de reparo que antes precisava recusar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROVA SOCIAL (depoimentos) -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-head">
+      <h2>Veja quem já tem o Guia Visual de Diagnóstico e Reparo de MacBooks na bancada:</h2>
+    </div>
+    <div class="grid-2 testi-grid">
+      <div class="card testi-card">
+        <div class="testi-author">
+          <img class="testi-avatar" src="assets/depoimentos/depoimento-1.webp" alt="Ricardo Almeida" width="192" height="192" loading="lazy" decoding="async">
+          <div><strong>Ricardo Almeida</strong><span class="meta">Dono de assistência técnica</span></div>
+        </div>
+        <blockquote>“Antes eu terceirizava vários serviços de MacBooks. O guia me ajudou a entender melhor os reparos e ampliar os serviços que ofereço na minha assistência.”</blockquote>
+      </div>
+      <div class="card testi-card">
+        <div class="testi-author">
+          <img class="testi-avatar" src="assets/depoimentos/depoimento-2.webp" alt="Marcelo Ferreira" width="192" height="192" loading="lazy" decoding="async">
+          <div><strong>Marcelo Ferreira</strong><span class="meta">Técnico de notebooks</span></div>
+        </div>
+        <blockquote>“Gostei muito da organização por modelo e defeito. Em vez de ficar procurando vídeos na internet, consigo consultar o procedimento direto na bancada.”</blockquote>
+      </div>
+      <div class="card testi-card">
+        <div class="testi-author">
+          <img class="testi-avatar" src="assets/depoimentos/depoimento-3.webp" alt="Anderson Costa" width="192" height="192" loading="lazy" decoding="async">
+          <div><strong>Anderson Costa</strong><span class="meta">Técnico em eletrônica</span></div>
+        </div>
+        <blockquote>“O detalhamento dos componentes e das sequências de testes é o grande diferencial. Ajuda bastante na hora de diagnosticar antes de sair trocando peças.”</blockquote>
+      </div>
+      <div class="card testi-card">
+        <div class="testi-author">
+          <img class="testi-avatar" src="assets/depoimentos/depoimento-4.webp" alt="Gustavo Martins" width="192" height="192" loading="lazy" decoding="async">
+          <div><strong>Gustavo Martins</strong><span class="meta">Técnico de celulares e iPhones</span></div>
+        </div>
+        <blockquote>“Já trabalhava com produtos Apple, mas tinha pouca experiência com MacBooks. As explicações visuais me deram mais confiança para começar a trabalhar com esses aparelhos.”</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TUDO O QUE VOCÊ VAI RECEBER -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-head">
+      <h2>Veja tudo que você vai receber:</h2>
+    </div>
+
+    <div class="receive-card">
+      <span class="badge-pill">Acesso Imediato</span>
+      <h3>Guia Visual de Diagnóstico e Reparo de MacBooks</h3>
+      <p>Dos serviços mais simples aos reparos eletrônicos avançados, tenha acesso a orientações ilustradas para investigar defeitos, substituir componentes e ampliar os tipos de manutenção que você pode oferecer.</p>
+      <!-- MOCKUP "TUDO O QUE VOCÊ VAI RECEBER" (900x900) -->
+      <img class="mockup-section-img" src="assets/mockup-basico.webp" alt="Guia Visual de Diagnóstico e Reparo de MacBooks" width="900" height="900" loading="lazy" decoding="async">
+
+      <div class="content-list content-list--on-navy">
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>01 — Reparo e Substituição de Telas:</strong> Aprenda a solucionar problemas de tela preta, falta de imagem, manchas, linhas, falhas de iluminação e substituir telas e cabos flex danificados.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>02 — Reparo e Substituição de Teclados e Teclas:</strong> Aprenda a consertar teclas quebradas, travadas ou sem resposta, corrigir falhas de iluminação e substituir teclados.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>03 — Reparo e Substituição de Trackpad:</strong> Saiba como corrigir falhas de clique, sensibilidade, travamentos do cursor e reparar ou substituir trackpads defeituosos.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>04 — Reparo de Botão Power e Touch ID:</strong> Aprenda a diagnosticar e reparar falhas no botão de ligar, reconhecimento digital e componentes relacionados, conforme o modelo.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>05 — Reparo e Substituição de Touch Bar:</strong> Saiba como solucionar falhas de imagem, toque, travamentos e problemas de conexão da Touch Bar.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>06 — Reparo e Substituição de Carcaças e Tampas:</strong> Aprenda a reparar e substituir carcaças amassadas, tampas danificadas, suportes e componentes estruturais.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>07 — Reparo e Substituição de Dobradiças:</strong> Saiba como corrigir folgas, desalinhamentos, problemas de fixação e substituir dobradiças danificadas.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>08 — Reparo e Substituição de Baterias:</strong> Aprenda a solucionar problemas de baixa autonomia, falhas de reconhecimento e substituir baterias defeituosas ou estufadas.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>09 — Reparo do Sistema de Carregamento:</strong> Aprenda a reparar falhas de carregamento, entradas USB-C e MagSafe, circuitos de carga e componentes de alimentação.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>10 — Reparo e Substituição de Portas e Conectores:</strong> Saiba como corrigir problemas de mau contato e reparar ou substituir portas USB-C, Thunderbolt, HDMI e outros conectores.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>11 — Reparo de Alto-falantes e Microfones:</strong> Aprenda a solucionar falhas de áudio, chiados e substituir alto-falantes e microfones defeituosos.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>12 — Reparo e Substituição de Câmeras:</strong> Saiba como corrigir falhas de imagem e reconhecimento, reparar conexões e substituir componentes danificados.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>13 — Reparo de Wi-Fi, Bluetooth e Antenas:</strong> Aprenda a solucionar falhas de conexão, sinal fraco e reparar ou substituir antenas e componentes compatíveis.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>14 — Reparo do Sistema de Refrigeração:</strong> Saiba como solucionar problemas de superaquecimento, reparar sistemas de refrigeração e substituir ventoinhas defeituosas.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>15 — Reparo de Sensores e Componentes de Controle:</strong> Aprenda a diagnosticar e corrigir falhas nos sensores de temperatura, abertura de tampa, repouso e controle.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>16 — Reparo de Componentes da Placa Lógica:</strong> Aprenda a localizar curtos-circuitos, substituir componentes eletrônicos defeituosos, reparar trilhas danificadas e realizar procedimentos de microssoldagem.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>17 — Reparo de MacBooks que Não Ligam ou Reiniciam:</strong> Saiba como diagnosticar e reparar falhas de alimentação, desligamentos inesperados e problemas de inicialização.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>18 — Reparo de SSD, Armazenamento e Memória:</strong> Aprenda a solucionar falhas de leitura, reconhecimento e armazenamento, além de substituir componentes compatíveis.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>19 — Reparo e Recuperação de Sistema e Firmware:</strong> Saiba como corrigir travamentos, erros de atualização, falhas de inicialização e recuperar sistemas e firmwares corrompidos.</p>
+        </div>
+        <div class="content-item">
+          <span class="content-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <p><strong>20 — Reparo de MacBooks Molhados e Oxidados:</strong> Aprenda a realizar limpeza de oxidação, avaliar componentes danificados por líquidos e recuperar circuitos eletrônicos quando tecnicamente viável.</p>
+        </div>
+      </div>
+      <p class="content-more"><span>E muito mais...</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-head">
+      <h2>Além do guia completo, você também poderá receber 4 bônus exclusivos:</h2>
+    </div>
+    <div class="grid-4">
+      <div class="card bonus-card">
+        <span class="bonus-tag">#1 &mdash; Bônus Exclusivo</span>
+        <img class="bonus-cover" src="assets/bonus-1.webp" alt="Bônus 1: Guia Visual de Ferramentas para Reparar MacBooks" width="520" height="520" loading="lazy" decoding="async">
+        <h4>Guia Visual de Ferramentas para Reparar MacBooks:</h4>
+        <p>Conheça as ferramentas utilizadas na desmontagem, diagnóstico e reparo de MacBooks. Saiba o que realmente precisa ter na sua bancada para realizar cada tipo de serviço, evitando compras desnecessárias e improvisos durante a manutenção.</p>
+        <div class="bonus-price-line">
+          <span class="old">R$34,99</span>
+          <span class="free">GRÁTIS</span>
+        </div>
+      </div>
+      <div class="card bonus-card">
+        <span class="bonus-tag">#2 &mdash; Bônus Exclusivo</span>
+        <img class="bonus-cover" src="assets/bonus-2.webp" alt="Bônus 2: Catálogo Visual de Peças Compatíveis por Modelo de MacBook" width="520" height="520" loading="lazy" decoding="async">
+        <h4>Catálogo Visual de Peças Compatíveis por Modelo de MacBook:</h4>
+        <p>Consulte quais peças são compatíveis com cada modelo contemplado no catálogo antes de comprar telas, baterias, teclados, conectores e outros componentes. Evite prejuízos com peças incompatíveis e tenha mais segurança na hora de fazer seus pedidos.</p>
+        <div class="bonus-price-line">
+          <span class="old">R$29,99</span>
+          <span class="free">GRÁTIS</span>
+        </div>
+      </div>
+      <div class="card bonus-card">
+        <span class="bonus-tag">#3 &mdash; Bônus Exclusivo</span>
+        <img class="bonus-cover" src="assets/bonus-3.webp" alt="Bônus 3: Dicionário Ilustrado de Componentes Eletrônicos de MacBooks" width="520" height="520" loading="lazy" decoding="async">
+        <h4>Dicionário Ilustrado de Componentes Eletrônicos de MacBooks:</h4>
+        <p>Identifique resistores, capacitores, MOSFETs, circuitos integrados e outros componentes eletrônicos por meio de referências visuais. Entenda suas funções e desenvolva mais autonomia na investigação de defeitos na placa lógica.</p>
+        <div class="bonus-price-line">
+          <span class="old">R$24,99</span>
+          <span class="free">GRÁTIS</span>
+        </div>
+      </div>
+      <div class="card bonus-card">
+        <span class="bonus-tag">#4 &mdash; Bônus Exclusivo</span>
+        <img class="bonus-cover" src="assets/bonus-4.webp" alt="Bônus 4: Modelos Prontos de Laudos Técnicos para MacBooks" width="520" height="520" loading="lazy" decoding="async">
+        <h4>Modelos Prontos de Laudos Técnicos para MacBooks:</h4>
+        <p>Apresente diagnósticos profissionais, documente os defeitos encontrados e explique ao cliente a necessidade de cada reparo. Transmita mais credibilidade, valorize sua mão de obra e tenha argumentos mais sólidos na hora de apresentar seus orçamentos.</p>
+        <div class="bonus-price-line">
+          <span class="old">R$19,99</span>
+          <span class="free">GRÁTIS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="bg-gray" id="planos">
+  <div class="container">
+    <div class="section-head">
+      <h2>Escolha o seu plano:</h2>
+    </div>
+
+    <div class="pricing-wrap">
+      <div class="plan-card plan-basic">
+        <h3>Plano Básico</h3>
+        <!-- MOCKUP PLANO BÁSICO (900x900) -->
+        <img class="mockup-plan-basic-img" src="assets/mockup-basico.webp" alt="Plano Básico: Guia Visual de Diagnóstico e Reparo de MacBooks" width="900" height="900" loading="lazy" decoding="async">
+        <p class="receives">Você recebe:</p>
+        <ul class="checklist">
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Guia Visual de Diagnóstico e Reparo de MacBooks.</li>
+        </ul>
+        <div class="price-block">
+          <p class="price-before">de <s>R$37,90</s> por</p>
+          <p class="price-now">R$17,90</p>
+          <p class="price-install">ou 12x de R$1,84 no cartão.</p>
+          <p class="price-save">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Você economiza R$20,00.
+          </p>
+          <!-- COLOQUE AQUI O LINK DO CHECKOUT DO PLANO BÁSICO (trocar o href) -->
+          <a href="#planos" data-checkout="basico" class="btn btn-outline-navy">BAIXAR MATERIAL AGORA</a>
+          <div class="attention-note">
+            <span>Atenção: Temos uma oferta <u>ainda mais vantajosa</u> para você. Veja abaixo.</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-card plan-full">
+        <div class="plan-badges">
+          <span class="badge-sold">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Mais Vendido
+          </span>
+          <span class="badge-last">Última chance &mdash; oferta termina hoje</span>
+        </div>
+        <h3>PLANO COMPLETO</h3>
+        <!-- MOCKUP PLANO COMPLETO: produto + 4 bônus (1000x1000) -->
+        <img class="mockup-plan-full-img" src="assets/mockup-completo.webp" alt="Plano Completo: guia + 4 bônus exclusivos" width="1000" height="1000" loading="lazy" decoding="async">
+        <ul class="checklist">
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Guia Visual de Diagnóstico e Reparo de MacBooks.</li>
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>🎁 Bônus 01 &mdash; Guia Visual de Ferramentas para Reparar MacBooks.</li>
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>🎁 Bônus 02 &mdash; Catálogo Visual de Peças Compatíveis por Modelo de MacBook.</li>
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>🎁 Bônus 03 &mdash; Dicionário Ilustrado de Componentes Eletrônicos de MacBooks.</li>
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>🎁 Bônus 04 &mdash; Modelos Prontos de Laudos Técnicos para MacBooks.</li>
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Acesso Vitalício.</li>
+          <li><span class="check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Suporte via E-mail.</li>
+        </ul>
+        <div class="price-block">
+          <p class="price-before">de <s>R$67,90</s> por</p>
+          <p class="price-now">R$27,90</p>
+          <p class="price-install">ou 12x de R$2,86 no cartão.</p>
+          <p class="price-save">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Você economiza R$40,00.
+          </p>
+          <!-- COLOQUE AQUI O LINK DO CHECKOUT DO PLANO COMPLETO (trocar o href) -->
+          <a href="#planos" data-checkout="completo" class="btn btn-green">BAIXAR MATERIAL AGORA</a>
+          <p class="guarantee-days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>30 dias de garantia</p>
+          <img class="payment-seals" src="assets/payment-seals.webp" alt="Formas de pagamento aceitas" width="440" height="54" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="bg-white">
+  <div class="container">
+    <div class="guarantee-wrap">
+      <span class="seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6z"/><polyline points="9 12 11.5 14.5 15.5 9.5"/></svg>
+      </span>
+      <div>
+        <h3>Você tem 30 dias de garantia:</h3>
+        <p>Você pode acessar o Guia Visual de Diagnóstico e Reparo de MacBooks, conferir todo o conteúdo e explorar o material com calma para ver se ele realmente faz sentido para você.</p>
+        <p>Se dentro de 30 dias você entender que o material não é para você, basta solicitar o reembolso dentro desse período e receber 100% do valor investido de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-head">
+      <h2>Veja como é fácil começar:</h2>
+      <p style="text-transform:uppercase;font-weight:700;font-size:12.5px;letter-spacing:.06em;">(Simples e rápido)</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-ico">
+          <span class="step-num">1</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        </span>
+        <h4>Faça sua compra.</h4>
+        <p>Clique no botão, escolha a melhor opção para você e finalize o pagamento com segurança.</p>
+      </div>
+      <div class="step">
+        <span class="step-ico">
+          <span class="step-num">2</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        </span>
+        <h4>Receba seu acesso.</h4>
+        <p>Após a confirmação do pagamento, você receberá as instruções para acessar o material.</p>
+      </div>
+      <div class="step">
+        <span class="step-ico">
+          <span class="step-num">3</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <h4>Acesse o Guia Visual de Diagnóstico e Reparo de MacBooks.</h4>
+        <p>Abra o material e comece pelo conteúdo que fizer mais sentido para você.</p>
+      </div>
+      <div class="step">
+        <span class="step-ico">
+          <span class="step-num">4</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M18.7 8 12.7 14 9.7 11 3.7 17"/></svg>
+        </span>
+        <h4>Coloque em prática.</h4>
+        <p>Use as orientações, exemplos e conteúdos do material de acordo com a sua necessidade.</p>
+      </div>
+      <div class="step">
+        <span class="step-ico">
+          <span class="step-num">5</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <h4>Continue utilizando.</h4>
+        <p>Avance pelo conteúdo no seu próprio ritmo e consulte o material sempre que precisar.</p>
+      </div>
+    </div>
+    <div class="steps-cta">
+      <a href="#planos" class="btn btn-green" style="max-width:520px;">EU QUERO BAIXAR O MATERIAL</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-white">
+  <div class="container">
+    <div class="section-head">
+      <h2>Perguntas Frequentes:</h2>
+    </div>
+    <div style="max-width:800px;margin:0 auto;">
+      <details class="faq-item">
+        <summary>Já trabalho com manutenção de notebooks, mas nunca consertei um MacBook. Esse material serve para mim?<span class="faq-toggle">+</span></summary>
+        <div class="faq-body">Sim. O material foi desenvolvido justamente para técnicos que desejam começar ou aprimorar seus serviços de manutenção em MacBooks. Você poderá aproveitar os conhecimentos que já possui e aprender as particularidades dos equipamentos Apple.</div>
+      </details>
+      <details class="faq-item">
+        <summary>O material ensina reparos na placa lógica ou apenas substituição de peças?<span class="faq-toggle">+</span></summary>
+        <div class="faq-body">O guia contempla ambos. São 20 categorias de reparos, incluindo diagnóstico de curtos-circuitos, falhas de alimentação, componentes eletrônicos, microssoldagem e substituição de peças.</div>
+      </details>
+      <details class="faq-item">
+        <summary>O material serve para qualquer modelo de MacBook?<span class="faq-toggle">+</span></summary>
+        <div class="faq-body">Sim. O guia foi desenvolvido para auxiliar no diagnóstico e reparo de diferentes modelos e gerações de MacBooks, respeitando as particularidades e os procedimentos de manutenção de cada equipamento.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Preciso investir em ferramentas caras para começar?<span class="faq-toggle">+</span></summary>
+        <div class="faq-body">Não necessariamente. Diversos procedimentos podem ser realizados com ferramentas convencionais de manutenção. Reparos eletrônicos mais avançados podem exigir equipamentos específicos. No plano completo, você também recebe um guia visual de ferramentas.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Por que comprar esse material se existem tutoriais gratuitos na internet?<span class="faq-toggle">+</span></summary>
+        <div class="faq-body">Porque você terá informações organizadas em um único material de consulta, evitando perder horas procurando vídeos, pesquisando em fóruns e tentando encontrar o procedimento adequado. Além disso, você terá 30 dias de garantia para avaliar o conteúdo.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Como vou receber o material após a compra?<span class="faq-toggle">+</span></summary>
+        <div class="faq-body">O material é totalmente digital. Após a confirmação do pagamento, você receberá as instruções de acesso e poderá começar a consultar o conteúdo.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- AUTORIDADE -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-head">
+      <h2>Conheça quem está por trás deste material:</h2>
+    </div>
+    <div class="author-wrap">
+      <!-- FOTO DO EXPERT (320x320) -->
+      <img class="author-photo" src="assets/expert-bernardo.webp" alt="Bernardo Fonseca" width="480" height="640" loading="lazy" decoding="async">
+      <div>
+        <h3>Bernardo Fonseca</h3>
+        <p>Muito prazer, meu nome é Bernardo Fonseca, sou técnico em manutenção de eletrônicos e informática há 7 anos. Conheço de perto as dificuldades que muitos técnicos enfrentam quando recebem um MacBook na bancada, principalmente pela falta de materiais práticos, organizados e acessíveis sobre esses equipamentos. Por isso, desenvolvi este guia visual com o objetivo de ajudar outros profissionais a ampliar seus conhecimentos, ter mais autonomia nos reparos e aproveitar novas oportunidades de faturamento em suas assistências técnicas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <p>Todos os direitos sobre a obra "Guia Visual de Diagnóstico e Reparo de MacBooks para Técnicos" são reservados. A reprodução, distribuição ou utilização não autorizada deste conteúdo, no todo ou em parte, por quaisquer meios, constitui violação dos direitos autorais, nos termos da Lei nº 9.610/98 e do Art. 184 do Código Penal, sujeitando os infratores às sanções civis e criminais previstas na legislação aplicável. &copy; 2026 &mdash; Bernardo Fonseca &mdash; Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var s = document.getElementById('baSlider');
+  if(!s) return;
+  var dragging = false;
+  function setFromClientX(cx){
+    var r = s.getBoundingClientRect();
+    var p = 100 - ((cx - r.left) / r.width) * 100;
+    if(p < 0) p = 0; if(p > 100) p = 100;
+    s.style.setProperty('--ba-p', p + '%');
+  }
+  function start(e){ dragging = true; move(e); }
+  function move(e){
+    if(!dragging) return;
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    setFromClientX(cx);
+    if(e.cancelable) e.preventDefault();
+  }
+  function end(){ dragging = false; }
+  s.addEventListener('mousedown', start);
+  s.addEventListener('touchstart', start, {passive:false});
+  window.addEventListener('mousemove', move);
+  window.addEventListener('touchmove', move, {passive:false});
+  window.addEventListener('mouseup', end);
+  window.addEventListener('touchend', end);
+})();
+</script>
+</body>
+</html>
